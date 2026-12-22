@@ -31,6 +31,8 @@ export async function applyRulesets(current) {
   await chrome.declarativeNetRequest.updateEnabledRulesets({ enableRulesetIds, disableRulesetIds });
 }
 
+const named = hosts => hosts.filter(host => !host.includes(":"));
+
 const siteRules = hosts => hosts.length ? [
   { id: SITES, priority: TRUST, action: { type: "allowAllRequests" }, condition: { requestDomains: hosts, resourceTypes: ["main_frame"] } },
   { id: SITES_INSIDE, priority: TRUST, action: { type: "allow" }, condition: { initiatorDomains: hosts, resourceTypes: EVERY_TYPE } },
@@ -57,14 +59,19 @@ export function ownRules(list) {
   }));
 }
 
-export async function applyDynamicRules(current, own = []) {
-  const addRules = [
-    ...siteRules(current.off),
-    ...await pageRules(current),
-    ...(current.on ? ownRules(own) : []),
-  ];
-  const removeRuleIds = Array.from({ length: OWN + OWN_LIMIT }, (_, index) => index + 1);
-  await chrome.declarativeNetRequest.updateDynamicRules({ removeRuleIds, addRules });
+const OWN_IDS = Array.from({ length: OWN + OWN_LIMIT }, (_, index) => index + 1);
+
+export async function applyDynamicRules(current) {
+  const signature = JSON.stringify([chrome.runtime.getManifest().version, await currentStamp(), current.on, current.lists.malware, current.off, current.own]);
+  const { ownRules: done } = await chrome.storage.local.get("ownRules");
+  if (done === signature) return;
+  await chrome.storage.local.remove("ownRules");
+  await chrome.declarativeNetRequest.updateDynamicRules({
+    removeRuleIds: OWN_IDS,
+    addRules: [...siteRules(named(current.off)), ...await pageRules(current)],
+  });
+  if (current.on) await addInParts(ownRules(current.own));
+  await chrome.storage.local.set({ ownRules: signature });
 }
 
 async function usable(rules) {

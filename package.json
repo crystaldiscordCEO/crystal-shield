@@ -1,6 +1,6 @@
 {
   "name": "crystal-shield",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Блокировщик рекламы и трекеров для браузеров на Chromium",
   "license": "GPL-3.0-or-later",
@@ -11,7 +11,7 @@
   "scripts": {
     "build": "node build/build.mjs",
     "test": "node --test \"tests/unit/*.test.mjs\"",
-    "browser": "node tests/browser/run.mjs",
+    "browser": "node tests/browser/run.mjs && node tests/browser/sleep.mjs",
     "speed": "node tests/browser/speed.mjs"
   },
   "devDependencies": {

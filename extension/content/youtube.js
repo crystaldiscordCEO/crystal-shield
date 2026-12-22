@@ -7,6 +7,7 @@
 
   const AD_PARTS = ["adSlots", "adPlacements", "playerAds"];
   const SHORTS_FEED = /\/youtubei\/v1\/reel\/reel_watch_sequence\b/;
+  const AD_BREAK = /\/youtubei\/v1\/player\/ad_break\b/;
   const SKIP_BUTTONS = ".ytp-skip-ad-button, .ytp-ad-skip-button, .ytp-ad-skip-button-modern";
   const WALL = "ytd-enforcement-message-view-model";
   const HOUR = 3_600_000;
@@ -68,8 +69,10 @@
   };
 
   wrap(window, "fetch", (native, self, args) => {
+    const address = addressOf(args[0]);
+    if (AD_BREAK.test(address)) return Promise.reject(new TypeError("Failed to fetch"));
     const pending = Reflect.apply(native, self, args);
-    return SHORTS_FEED.test(addressOf(args[0])) ? pending.then(withoutAds) : pending;
+    return SHORTS_FEED.test(address) ? pending.then(withoutAds) : pending;
   });
 
   const startOf = response => {

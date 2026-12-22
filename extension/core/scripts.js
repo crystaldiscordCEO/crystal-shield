@@ -3,7 +3,11 @@ import { activeLists } from "./store.js";
 const YOUTUBE = ["*://*.youtube.com/*", "*://*.youtube-nocookie.com/*", "*://*.youtubekids.com/*"];
 const ALL = { allFrames: true, matchOriginAsFallback: true, runAt: "document_start", world: "MAIN" };
 
-export const sitePatterns = hosts => hosts.map(host => `*://*.${host}/*`);
+export const sitePatterns = hosts => hosts.filter(host => !host.includes(":")).map(host => `*://*.${host}/*`);
+
+const essence = scripts => JSON.stringify(scripts
+  .map(({ id, js, matches, excludeMatches = [] }) => [id, js, [...matches].sort(), [...excludeMatches].sort()])
+  .sort(([a], [b]) => (a < b ? -1 : 1)));
 
 export async function applyScripts(current, available) {
   const scripts = [];
@@ -17,6 +21,8 @@ export async function applyScripts(current, available) {
     scripts.push({ id: "youtube", matches: YOUTUBE, js: ["content/youtube.js"], ...ALL });
   }
   for (const script of scripts) if (excludeMatches.length) script.excludeMatches = excludeMatches;
-  await chrome.scripting.unregisterContentScripts().catch(() => {});
+  const present = await chrome.scripting.getRegisteredContentScripts();
+  if (essence(present) === essence(scripts)) return;
+  if (present.length) await chrome.scripting.unregisterContentScripts({ ids: present.map(({ id }) => id) });
   if (scripts.length) await chrome.scripting.registerContentScripts(scripts);
 }

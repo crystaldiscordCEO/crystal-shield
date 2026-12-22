@@ -322,6 +322,17 @@ test("свои правила из настроек", async () => {
   await tell({ kind: "change", patch: { rules: "", own: [], ownHide: {} } });
 });
 
+test("необычные адреса и правила не выключают защиту", async () => {
+  await tell({ kind: "change", patch: { off: ["[::1]", "127.0.0.1", "localhost", "xn--e1afmkfd.xn--p1ai"], own: [{ allow: false, filter: "||\u0444^" }, { allow: false, host: "mine.test" }] } });
+  server.forget();
+  const page = await open("http://shop.test/odd", `${SHOP}<script>self.seen = self.adsOn;</script><script src="http://ads.test/a.js"></script><script src="http://mine.test/a.js"></script>`);
+  await vanished(page, ".promo");
+  assert.equal(await page.evaluate(() => self.seen), false);
+  assert.ok(!server.asked("ads.test/a.js") && !server.asked("mine.test/a.js"));
+  await page.close();
+  await tell({ kind: "change", patch: { off: [], own: [] } });
+});
+
 async function pick(page) {
   await page.bringToFront();
   const tabId = await worker.evaluate(async url => (await chrome.tabs.query({})).find(tab => tab.url === url)?.id, page.url());

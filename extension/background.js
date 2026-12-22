@@ -23,19 +23,28 @@ const inOrder = work => {
 const quiet = promise => promise.catch(() => {});
 const isOff = (current, host) => !current.on || hostCovered(host, new Set(current.off));
 
+async function step(name, work) {
+  try {
+    await work();
+  } catch (error) {
+    console.warn(name, error);
+  }
+}
+
 async function apply() {
   const current = await settings();
   forgetCosmetic();
   forgetPopups();
-  const { scripts } = await (await fetch(packaged("info.json"))).json();
-  await applyRulesets(current);
-  await applyDynamicRules(current, current.own);
-  await applyScripts(current, scripts);
-  await applyListRules(current);
-  await showBadge(current.badge);
-  await chrome.action.setIcon({ path: current.on ? WORKING : RESTING });
-  await chrome.action.setBadgeBackgroundColor({ color: "#000000" });
-  await quiet(chrome.action.setBadgeTextColor({ color: "#ffffff" }));
+  await step("rulesets", () => applyRulesets(current));
+  await step("rules", () => applyDynamicRules(current));
+  await step("scripts", async () => applyScripts(current, (await (await fetch(packaged("info.json"))).json()).scripts));
+  await step("lists", () => applyListRules(current));
+  await step("badge", async () => {
+    await showBadge(current.badge);
+    await chrome.action.setIcon({ path: current.on ? WORKING : RESTING });
+    await chrome.action.setBadgeBackgroundColor({ color: "#000000" });
+    await quiet(chrome.action.setBadgeTextColor({ color: "#ffffff" }));
+  });
 }
 
 const reapply = () => inOrder(apply);
