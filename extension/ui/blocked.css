@@ -1,0 +1,17 @@
+:root { --paper: #000; --ink: #fff; --soft: #a5a5a5; --line: #2c2c2c; --tint: #141414; --rest: #4a4a4a; color-scheme: dark; }
+
+body { display: grid; align-items: center; min-height: 100vh; }
+
+main { width: min(620px, 100%); margin: 0 auto; padding: 32px 24px; }
+
+h1 { margin: 0; font-size: clamp(30px, 6vw, 48px); font-weight: 650; line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; }
+
+p { max-width: 52ch; margin: 20px 0 32px; color: var(--soft); font-size: 17px; line-height: 1.55; overflow-wrap: anywhere; }
+
+div { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; }
+
+.main { padding: 13px 22px; background: var(--ink); color: var(--paper); font-weight: 600; }
+.main:hover { background: var(--paper); color: var(--ink); }
+
+.plain { padding: 0; border: 0; background: none; color: var(--soft); text-decoration: underline; text-underline-offset: 4px; }
+.plain:hover { color: var(--ink); }

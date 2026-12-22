@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Crystal Shield</title>
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1 id="host"></h1>
+    <button id="settings" class="icon" data-label="settings">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h7M14 6h3M3 14h3M10 14h7"/><circle cx="12" cy="6" r="2"/><circle cx="8" cy="14" r="2"/></svg>
+    </button>
+  </header>
+  <main>
+    <div id="wall" aria-hidden="true"></div>
+    <p id="count"></p>
+    <button id="switch" role="switch" aria-checked="true"><span></span><i class="knob"></i></button>
+    <div id="again" hidden><span data-say="reloadWhy"></span><button class="button" data-say="reload"></button></div>
+    <ol id="hosts"></ol>
+    <button id="pick" class="button" data-say="hideElement"></button>
+  </main>
+  <footer>
+    <p id="total"></p>
+    <p id="fresh"></p>
+  </footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

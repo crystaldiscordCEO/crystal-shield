@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Crystal Shield</title>
+  <link rel="icon" href="../icons/on-32.png">
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1 data-say="optionsTitle"></h1>
+    <section id="general"></section>
+    <section>
+      <h2 data-say="whatToBlock"></h2>
+      <div id="lists"></div>
+    </section>
+    <section>
+      <h2 data-say="sitesOff"></h2>
+      <p class="hint" data-say="sitesOffHint"></p>
+      <ul id="sites" class="rows"></ul>
+      <form id="site" class="line" novalidate>
+        <input type="text" name="host" autocomplete="off" spellcheck="false">
+        <button class="button" data-say="add"></button>
+      </form>
+      <p class="message" role="status"></p>
+    </section>
+    <section>
+      <h2 data-say="hiddenTitle"></h2>
+      <ul id="hidden" class="rows"></ul>
+    </section>
+    <section>
+      <h2 data-say="rulesTitle"></h2>
+      <p class="hint" data-say="rulesHint"></p>
+      <form id="rules">
+        <textarea name="text" rows="7" spellcheck="false" autocomplete="off"></textarea>
+        <div class="line"><button class="button" data-say="save"></button><p class="message" role="status"></p></div>
+      </form>
+    </section>
+    <section>
+      <h2 data-say="updateTitle"></h2>
+      <p id="updated"></p>
+      <p class="hint" data-say="updateHint"></p>
+      <div class="line"><button id="update" class="button" data-say="updateNow"></button><p id="checked" class="message" role="status"></p></div>
+    </section>
+    <section>
+      <h2 data-say="about"></h2>
+      <p id="about" class="hint"></p>
+      <p class="links">
+        <a href="https://github.com/crystaldiscordCEO/crystal-shield" target="_blank" data-say="sourceCode"></a>
+        <a href="https://github.com/crystaldiscordCEO/crystal-shield/issues/new" target="_blank" data-say="problem"></a>
+      </p>
+    </section>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

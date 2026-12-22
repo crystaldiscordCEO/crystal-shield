@@ -1,0 +1,61 @@
+[
+  {
+    "id": "ads",
+    "enabled": true,
+    "sources": [
+      "https://raw.githubusercontent.com/uBlockOrigin/uAssets/gh-pages/filters/quick-fixes.txt",
+      "https://raw.githubusercontent.com/uBlockOrigin/uAssets/gh-pages/filters/unbreak.txt",
+      "https://raw.githubusercontent.com/uBlockOrigin/uAssets/gh-pages/filters/filters.txt",
+      "https://raw.githubusercontent.com/uBlockOrigin/uAssets/gh-pages/filters/ubol-filters.txt",
+      "https://raw.githubusercontent.com/uBlockOrigin/uAssets/gh-pages/thirdparties/easylist.txt"
+    ]
+  },
+  {
+    "id": "privacy",
+    "enabled": true,
+    "sources": [
+      "https://raw.githubusercontent.com/uBlockOrigin/uAssets/gh-pages/filters/privacy.txt",
+      "https://raw.githubusercontent.com/uBlockOrigin/uAssets/gh-pages/filters/privacy-removeparam.txt",
+      "https://raw.githubusercontent.com/uBlockOrigin/uAssets/gh-pages/thirdparties/easyprivacy.txt",
+      {
+        "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/light.txt",
+        "only": "third-party"
+      }
+    ]
+  },
+  {
+    "id": "regional",
+    "enabled": true,
+    "sources": [
+      "https://raw.githubusercontent.com/easylist/ruadlist/master/RuAdList-uBO.txt",
+      "https://raw.githubusercontent.com/easylist/ruadlist/master/cntblock.txt",
+      "https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/platforms/extension/ublock/filters/1.txt",
+      "https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/platforms/extension/ublock/filters/23.txt"
+    ]
+  },
+  {
+    "id": "malware",
+    "enabled": true,
+    "sources": [
+      "https://raw.githubusercontent.com/uBlockOrigin/uAssets/gh-pages/filters/badware.txt"
+    ]
+  },
+  {
+    "id": "cookies",
+    "enabled": false,
+    "sources": [
+      "https://raw.githubusercontent.com/uBlockOrigin/uAssets/gh-pages/thirdparties/easylist-cookies.txt",
+      "https://raw.githubusercontent.com/uBlockOrigin/uAssets/gh-pages/filters/annoyances-cookies.txt"
+    ]
+  },
+  {
+    "id": "annoyances",
+    "enabled": false,
+    "sources": [
+      "https://raw.githubusercontent.com/uBlockOrigin/uAssets/gh-pages/thirdparties/easylist-newsletters.txt",
+      "https://raw.githubusercontent.com/uBlockOrigin/uAssets/gh-pages/thirdparties/easylist-notifications.txt",
+      "https://raw.githubusercontent.com/uBlockOrigin/uAssets/gh-pages/thirdparties/easylist-chat.txt",
+      "https://raw.githubusercontent.com/uBlockOrigin/uAssets/gh-pages/filters/annoyances-others.txt"
+    ]
+  }
+]

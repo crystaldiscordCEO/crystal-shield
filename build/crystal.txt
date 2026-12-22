@@ -1,0 +1,4 @@
+||youtube.com/youtubei/v1/player/ad_break
+||youtube.com/pagead/
+||youtube.com/get_midroll_
+||googlevideo.com/initplayback*&oad=
