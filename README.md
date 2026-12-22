@@ -2,7 +2,7 @@
 
 Блокирует рекламу, слежку и всплывающие окна в браузере. YouTube тоже.
 
-Работает в Chrome, Edge, Brave, Opera, Vivaldi, Яндекс Браузере и других браузерах на Chromium, версия 128 и новее.
+Для Chrome, Edge, Brave, Opera, Vivaldi, Яндекс Браузера и других браузеров на движке Chromium 128 и новее. Автоматические проверки идут в Chromium, в остальных браузерах движок тот же.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/window-dark.png">
@@ -16,8 +16,9 @@
 1. Скачай [crystal-shield.zip](https://github.com/crystaldiscordCEO/crystal-shield/releases/latest/download/crystal-shield.zip) и распакуй. Папку потом не удаляй: браузер запускает расширение прямо из неё.
 2. Открой страницу расширений: `chrome://extensions`, в Edge `edge://extensions`, в Opera `opera://extensions`, в Яндекс Браузере `browser://extensions`.
 3. Включи «Режим разработчика».
-4. Нажми «Загрузить распакованное расширение» и выбери папку `crystal-shield`.
+4. Нажми «Загрузить распакованное расширение» и выбери папку `crystal-shield`, в которой лежит файл `manifest.json`.
 5. Выключи другие блокировщики. Два сразу мешают друг другу, особенно на YouTube.
+6. Обнови уже открытые вкладки.
 
 В Opera дополнительно разреши расширению доступ к страницам поиска, это отдельная галочка в его настройках. Для режима инкогнито нужна галочка «Разрешить использование в режиме инкогнито».
 
