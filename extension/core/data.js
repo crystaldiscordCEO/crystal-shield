@@ -4,12 +4,16 @@ const memory = new Map();
 
 let stamp;
 
+export const storeName = value => `${STORE}${value}`;
+
 export function currentStamp() {
-  stamp ??= chrome.storage.local.get(STAMP).then(saved => saved[STAMP] ?? "");
+  stamp ??= chrome.storage.local.get(STAMP).then(async saved => {
+    const value = saved[STAMP];
+    return value && await caches.has(storeName(value)) ? value : "";
+  });
   return stamp;
 }
 
-export const storeName = value => `${STORE}${value}`;
 export const packaged = path => chrome.runtime.getURL(`data/${path}`);
 
 async function load(path) {

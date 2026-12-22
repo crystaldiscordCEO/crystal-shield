@@ -11,6 +11,8 @@
 
 Каждая плитка в окне это один заблокированный запрос. Наведи на адрес ниже, и подсветятся именно его плитки.
 
+В браузере [Crystal](https://crystaldiscordceo.github.io/crystaldiscord/browser.html) он уже встроен, ставить ничего не нужно.
+
 ## Как поставить
 
 1. Скачай [crystal-shield.zip](https://github.com/crystaldiscordCEO/crystal-shield/releases/latest/download/crystal-shield.zip) и распакуй. Папку потом не удаляй: браузер запускает расширение прямо из неё.

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { candidateHosts, hostCovered, hostOf, shardOf, siteLabel, siteOf } from "../../extension/core/host.js";
 import { parseRules } from "../../extension/core/rules.js";
+import { fill } from "../../extension/core/words.js";
 import { compareRules, isHarmless, newer } from "../../extension/core/update.js";
 
 test("имя сайта не зависит от зоны и поддомена", () => {
@@ -33,6 +34,12 @@ test("свои правила", () => {
   ]);
   assert.deepEqual(hide, { "example.com": [".promo"], "shop.ru": [".promo"], "*": [".everywhere"] });
   assert.deepEqual(errors.map(({ line }) => line), [9, 10, 11, 12]);
+});
+
+test("подстановка чисел в текст", () => {
+  assert.equal(fill("Всего $COUNT$ с $DATE$", [5, "мая"]), "Всего 5 с мая");
+  assert.equal(fill("Готово"), "Готово");
+  assert.equal(fill(undefined), "");
 });
 
 test("сравнение версий", () => {

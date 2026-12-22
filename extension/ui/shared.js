@@ -1,10 +1,13 @@
-const FORMATS = [undefined, { day: "numeric", month: "long" }];
+import { fill, russian } from "../core/words.js";
 
-export const say = (name, ...values) => chrome.i18n.getMessage(name, values.map(String));
+const DATE = { day: "numeric", month: "long" };
+const words = chrome.webview ? await russian() : null;
+
+export const say = (name, ...values) => (words ? fill(words[name], values) : chrome.i18n.getMessage(name, values.map(String)));
 export const ask = message => chrome.runtime.sendMessage(message);
-export const language = chrome.i18n.getUILanguage();
+export const language = words ? "ru" : chrome.i18n.getUILanguage();
 export const number = value => value.toLocaleString(language);
-export const day = value => new Date(value).toLocaleDateString(language, FORMATS[1]);
+export const day = value => new Date(value).toLocaleDateString(language, DATE);
 
 export function make(tag, details = {}, ...children) {
   const { attributes = {}, ...properties } = details;

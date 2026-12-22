@@ -7,6 +7,7 @@ import { forgetPopups, isPopupAd, unwatchTab, watchedTab, watchTab } from "./cor
 import { forgetTab, noteBlocked, report, showBadge, startPage } from "./core/log.js";
 import { hostCovered, hostOf, siteOf } from "./core/host.js";
 import { checkFilters, filtersInfo, planChecks } from "./core/update.js";
+import { russian } from "./core/words.js";
 
 const BLOCKED = "net::ERR_BLOCKED_BY_CLIENT";
 const WORKING = { 16: "icons/on-16.png", 32: "icons/on-32.png" };
@@ -53,6 +54,19 @@ async function paintTab(tabId, url) {
   const current = await settings();
   const host = hostOf(url);
   await quiet(chrome.action.setIcon({ tabId, path: host && isOff(current, host) ? RESTING : current.on ? WORKING : RESTING }));
+}
+
+async function showPicker(target, last) {
+  const words = (await settings()).crystal ? await russian() : null;
+  await chrome.scripting.executeScript({
+    target,
+    args: [words, last],
+    func: (texts, useLast) => {
+      self.crystalWords = texts;
+      self.crystalPickLast = useLast;
+    },
+  });
+  await chrome.scripting.executeScript({ target, files: ["content/picker.js"] });
 }
 
 const targetOf = ({ tab, documentId, frameId }) => ({ tabId: tab.id, ...(documentId ? { documentIds: [documentId] } : { frameIds: [frameId] }) });
@@ -145,7 +159,7 @@ const fromOwnPages = {
     return true;
   },
   async pick({ tabId }) {
-    await chrome.scripting.executeScript({ target: { tabId }, files: ["content/picker.js"] });
+    await showPicker({ tabId }, false);
     return true;
   },
   async open({ host }) {
@@ -186,9 +200,7 @@ chrome.alarms.onAlarm.addListener(() => checkFilters(false, reapply));
 
 chrome.contextMenus.onClicked.addListener(async ({ menuItemId, frameId = 0 }, tab) => {
   if (menuItemId !== MENU || !tab?.id) return;
-  const target = { tabId: tab.id, frameIds: [frameId] };
-  await quiet(chrome.scripting.executeScript({ target, func: () => { self.crystalPickLast = true; } }));
-  await quiet(chrome.scripting.executeScript({ target, files: ["content/picker.js"] }));
+  await quiet(showPicker({ tabId: tab.id, frameIds: [frameId] }, true));
 });
 
 chrome.webRequest.onErrorOccurred.addListener(({ error, tabId, frameId, documentId, type, url }) => {

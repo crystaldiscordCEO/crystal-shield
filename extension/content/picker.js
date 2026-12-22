@@ -3,7 +3,10 @@
     self.crystalPicker.close();
     return;
   }
-  const say = (name, ...values) => chrome.i18n.getMessage(name, values.map(String));
+  const say = (name, ...values) => {
+    const text = self.crystalWords?.[name];
+    return text ? text.replace(/\$[A-Z]+\$/, String(values[0] ?? "")) : chrome.i18n.getMessage(name, values.map(String));
+  };
   const host = document.createElement("div");
   const root = host.attachShadow({ mode: "closed" });
   host.style.cssText = "all:initial;position:fixed;inset:0;z-index:2147483647";

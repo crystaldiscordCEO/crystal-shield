@@ -1,6 +1,6 @@
 {
   "name": "crystal-shield",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "description": "Блокировщик рекламы и трекеров для браузеров на Chromium",
   "license": "GPL-3.0-or-later",
