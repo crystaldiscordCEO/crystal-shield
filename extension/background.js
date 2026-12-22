@@ -40,7 +40,7 @@ async function apply() {
   await step("scripts", async () => applyScripts(current, (await (await fetch(packaged("info.json"))).json()).scripts));
   await step("lists", () => applyListRules(current));
   await step("badge", async () => {
-    await showBadge(current.badge);
+    await showBadge(current.badge, current.crystal);
     await chrome.action.setIcon({ path: current.on ? WORKING : RESTING });
     await chrome.action.setBadgeBackgroundColor({ color: "#000000" });
     await quiet(chrome.action.setBadgeTextColor({ color: "#ffffff" }));
@@ -85,7 +85,7 @@ const fromPage = {
     insert(sender, siteStyle(filters));
     runCalls(sender, filters.calls);
     generalStyle(filters, current).then(css => insert(sender, css));
-    return { on: true, generic: filters.generic, procedural: filters.procedural };
+    return { on: true, crystal: current.crystal, generic: filters.generic, procedural: filters.procedural };
   },
   async tokens({ tokens, ...place }, sender) {
     const current = await settings();
@@ -99,6 +99,13 @@ const fromPage = {
   },
   async engine(_, sender) {
     await quiet(chrome.scripting.executeScript({ target: targetOf(sender), files: ["content/procedural.js"], injectImmediately: true }));
+    return true;
+  },
+  async popup({ url }, sender) {
+    const current = await settings();
+    const from = hostOf(sender.tab.url);
+    if (!current.popups || isOff(current, from) || !await isPopupAd(url, from, current)) return false;
+    await noteBlocked(sender.tab.id, url);
     return true;
   },
   async hide({ host, selector }, sender) {
@@ -116,13 +123,13 @@ const fromOwnPages = {
   async status({ tabId, url }) {
     const current = await settings();
     const host = hostOf(url);
-    const { filters, latest } = await filtersInfo();
+    const { filters, latest } = await filtersInfo(current);
     return { on: current.on, host: siteOf(host), site: host ? !isOff(current, host) : false, filters, latest, ...await report(tabId) };
   },
   async everything() {
     const [current, info] = [await settings(), await (await fetch(packaged("info.json"))).json()];
     const { total, since } = await report(-1);
-    return { settings: current, info, update: await filtersInfo(), total, since };
+    return { settings: current, info, update: await filtersInfo(current), total, since };
   },
   async change({ patch }) {
     const next = await change(patch);
@@ -222,4 +229,5 @@ chrome.tabs.onRemoved.addListener(tabId => {
   forgetTab(tabId);
 });
 
+settings().then(({ badge, crystal }) => showBadge(badge, crystal));
 data("odd.json").catch(() => {});

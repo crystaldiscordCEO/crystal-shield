@@ -47,3 +47,5 @@ textarea { display: block; margin-top: 12px; font: 13px/1.6 ui-monospace, Consol
 
 .links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 10px; }
 a { color: var(--ink); text-underline-offset: 3px; }
+
+.crystal .own { display: none; }

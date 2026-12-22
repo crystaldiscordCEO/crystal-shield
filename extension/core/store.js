@@ -10,6 +10,7 @@ const DEFAULTS = {
   rules: "",
   own: [],
   ownHide: {},
+  crystal: "",
 };
 
 let ready;

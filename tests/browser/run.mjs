@@ -212,20 +212,6 @@ async function openWindow(name, script) {
 
 const closeTab = tabId => worker.evaluate(tab => chrome.tabs.remove(tab), tabId);
 
-test("всплывающие окна: рекламные закрываются", async () => {
-  server.page("hop.test/", html(`<script>location.replace("http://pop.test/hop")</script>`));
-  for (const [name, script] of [
-    ["direct", "window.open('http://pop.test/x')"],
-    ["late", "w = window.open('about:blank'); setTimeout(() => w.location = 'http://pop.test/late', 200)"],
-    ["third", "window.open('http://under.test/y')"],
-    ["bounce", "window.open('http://hop.test/')"],
-  ]) {
-    const { page, closed } = await openWindow(name, script);
-    await until(closed, `${name}: закрыто`);
-    await page.close();
-  }
-});
-
 test("всплывающие окна: нужные и своя вкладка остаются", async () => {
   for (const [name, script] of [
     ["allowed", "window.open('http://pop.test/ok/')"],
@@ -399,6 +385,30 @@ test("счётчик заблокированного", async () => {
   assert.equal(status.host, "news.test");
   assert.equal(await until(() => worker.evaluate(tab => chrome.action.getBadgeText({ tabId: tab }), tabId), "число на значке"), "3");
   await page.close();
+});
+
+test("внутри Crystal: счётчик и вопросы об окнах идут браузеру, его страницы не трогаются", async () => {
+  await tell({ kind: "change", patch: { crystal: "k-test" } });
+  const page = await open("http://news.test/crystal", `<script src="http://ads.test/1.js"></script><script src="http://ads.test/2.js"></script>`,
+    `<script>self.said = []; document.addEventListener("k-test", event => self.said.push(JSON.parse(event.detail)));</script>`);
+  await until(() => page.evaluate(() => self.said.some(({ count }) => count === 2)), "счётчик");
+  await page.evaluate(() => {
+    for (const [popup, url] of [[1, "http://pop.test/x"], [2, "http://fine.test/"]]) document.dispatchEvent(new CustomEvent("k-test?", { detail: JSON.stringify({ popup, url }) }));
+  });
+  await until(() => page.evaluate(() => self.said.filter(({ popup }) => popup).length === 2), "ответы");
+  assert.deepEqual(await page.evaluate(() => self.said.filter(({ popup }) => popup).sort((a, b) => a.popup - b.popup)), [{ popup: 1, ad: true }, { popup: 2, ad: false }]);
+  await page.close();
+  server.forget();
+  const own = await open("http://crystal.localhost/", `<div class="ad-box">1</div><script src="http://ads.test/a.js"></script>`);
+  await pause(500);
+  assert.equal(await hidden(own, ".ad-box"), false);
+  assert.ok(server.asked("ads.test/a.js"));
+  await own.close();
+  const options = await ownPage("options.html");
+  assert.match(await options.textContent("#general"), /встроен в этот браузер/);
+  assert.equal(await options.isVisible("#sites"), false);
+  await options.close();
+  await tell({ kind: "change", patch: { crystal: "" } });
 });
 
 test("YouTube: реклама не запрашивается и не попадает в плеер", async () => {

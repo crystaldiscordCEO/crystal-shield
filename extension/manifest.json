@@ -3,6 +3,7 @@
   "name": "Crystal Shield",
   "description": "__MSG_description__",
   "version": "1.0.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsgOQaNPoH9BxaaQXbOfxCvcejyE4+u0OIDj6e3ZHduY77anaMUap6i5ZOiNSng1sZPLzcXZhOWQfZ3SmVzxPjUaGUISq42cOAiek/FjPay8zE4/14xAnNmvO1L6b2SiZF66e3uNd+i3C6dxTKk2CwyLvp8gLvIIPokban5PEdjYYs8uzESjrSFXMKDwiTA8hgMo99SI9dQ9rP4Gtwzgnm9XIrPrMFkO+ctTz/wjdzcUtf6CUkTfalYJXusXz/SUYHHAove9dlVSe768+Jd1cE0TyKh7GDTf2xPBs/8S/YI6Kao1sr5EkXFx/YyPeRYz5Gm7s0qKiGxuUTwtKdqEv5wIDAQAB",
   "default_locale": "ru",
   "minimum_chrome_version": "128",
   "homepage_url": "https://github.com/crystaldiscordCEO/crystal-shield",
@@ -45,6 +46,9 @@
     {
       "matches": [
         "<all_urls>"
+      ],
+      "exclude_matches": [
+        "*://crystal.localhost/*"
       ],
       "js": [
         "content/page.js"

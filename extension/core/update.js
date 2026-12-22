@@ -22,9 +22,9 @@ export async function planChecks() {
 
 const packagedInfo = async () => (await fetch(packaged("info.json"))).json();
 
-export async function filtersInfo() {
+export async function filtersInfo({ crystal } = {}) {
   const [info, stamp, { check }] = await Promise.all([packagedInfo(), currentStamp(), chrome.storage.local.get("check")]);
-  return { filters: stamp || info.built, checked: check?.at ?? 0, failed: check?.failed ?? false, latest: newer(check?.latest, info.version) ? check.latest : "" };
+  return { filters: stamp || info.built, checked: check?.at ?? 0, failed: check?.failed ?? false, latest: !crystal && newer(check?.latest, info.version) ? check.latest : "" };
 }
 
 export function newer(candidate, current) {

@@ -17,6 +17,10 @@ document.getElementById("back").addEventListener("click", async () => {
     history.go(-1);
     return;
   }
+  if (chrome.webview) {
+    chrome.webview.postMessage({ crystalShield: "leave" });
+    return;
+  }
   const tab = await chrome.tabs.getCurrent();
   chrome.tabs.update(tab.id, { url: "chrome://newtab/" });
 });

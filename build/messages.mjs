@@ -25,6 +25,7 @@ export const MESSAGES = {
   optionsTitle: ["Настройки Crystal Shield", "Crystal Shield settings"],
   everywhere: ["Защита на всех сайтах", "Protection on every site"],
   everywhereHint: ["Главный выключатель. Если выключить, расширение ничего не трогает", "The main switch. When it is off, the extension does nothing"],
+  inCrystal: ["Crystal Shield встроен в этот браузер. Выключатель, сайты без защиты и окна про cookies находятся в настройках самого Crystal, в разделе «Безопасность»", "Crystal Shield is built into this browser. The main switch, sites without protection and cookie notices live in Crystal settings, under Security"],
   whatToBlock: ["Что блокировать", "What to block"],
   listAds: ["Реклама", "Ads"],
   listAdsHint: ["Баннеры, видеореклама, YouTube, просьбы отключить блокировщик", "Banners, video ads, YouTube, and pages asking to turn the blocker off"],

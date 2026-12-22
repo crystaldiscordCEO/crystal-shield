@@ -51,9 +51,11 @@ const none = name => make("li", { className: "none", textContent: say(name) });
 
 function drawToggles() {
   const { settings, info } = state;
-  byId("general").replaceChildren(toggle({ title: "everywhere", hint: "everywhereHint", on: settings.on, change: on => save({ on }) }));
+  const lists = settings.crystal ? LISTS.filter(([id]) => id !== "cookies") : LISTS;
+  if (settings.crystal) byId("general").replaceChildren(make("p", { className: "hint", textContent: say("inCrystal") }));
+  else byId("general").replaceChildren(toggle({ title: "everywhere", hint: "everywhereHint", on: settings.on, change: on => save({ on }) }));
   byId("lists").replaceChildren(
-    ...LISTS.map(([id, name]) => toggle({
+    ...lists.map(([id, name]) => toggle({
       title: name,
       hint: `${name}Hint`,
       extra: say("rulesCount", number(info.lists[id].filters)),
@@ -62,7 +64,7 @@ function drawToggles() {
       change: on => save({ lists: { [id]: on } }),
     })),
     toggle({ title: "popups", hint: "popupsHint", on: settings.popups, enabled: settings.on, change: popups => save({ popups }) }),
-    toggle({ title: "badge", hint: "badgeHint", on: settings.badge, change: badge => save({ badge }) }),
+    settings.crystal ? "" : toggle({ title: "badge", hint: "badgeHint", on: settings.badge, change: badge => save({ badge }) }),
   );
 }
 
@@ -136,6 +138,7 @@ byId("site").elements.host.placeholder = say("sitePlaceholder");
 byId("site").elements.host.setAttribute("aria-label", say("sitesOff"));
 byId("rules").elements.text.setAttribute("aria-label", say("rulesTitle"));
 state = await ask({ kind: "everything" });
+document.body.classList.toggle("crystal", Boolean(state.settings.crystal));
 document.title = say("optionsTitle");
 byId("about").textContent = say("aboutText", state.info.version);
 byId("rules").elements.text.value = state.settings.rules;

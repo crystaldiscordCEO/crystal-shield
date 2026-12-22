@@ -1,5 +1,6 @@
 import { currentStamp, data } from "./data.js";
 import { activeLists, LISTS } from "./store.js";
+import { BROWSER_PAGES } from "./host.js";
 
 const SITES = 1;
 const SITES_INSIDE = 2;
@@ -33,10 +34,10 @@ export async function applyRulesets(current) {
 
 const named = hosts => hosts.filter(host => !host.includes(":"));
 
-const siteRules = hosts => hosts.length ? [
+const siteRules = hosts => [
   { id: SITES, priority: TRUST, action: { type: "allowAllRequests" }, condition: { requestDomains: hosts, resourceTypes: ["main_frame"] } },
   { id: SITES_INSIDE, priority: TRUST, action: { type: "allow" }, condition: { initiatorDomains: hosts, resourceTypes: EVERY_TYPE } },
-] : [];
+];
 
 async function pageRules(current) {
   if (!current.on || !current.lists.malware) return [];
@@ -68,7 +69,7 @@ export async function applyDynamicRules(current) {
   await chrome.storage.local.remove("ownRules");
   await chrome.declarativeNetRequest.updateDynamicRules({
     removeRuleIds: OWN_IDS,
-    addRules: [...siteRules(named(current.off)), ...await pageRules(current)],
+    addRules: [...siteRules([BROWSER_PAGES, ...named(current.off)]), ...await pageRules(current)],
   });
   if (current.on) await addInParts(ownRules(current.own));
   await chrome.storage.local.set({ ownRules: signature });

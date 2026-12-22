@@ -20,6 +20,17 @@
 
   addEventListener("contextmenu", ({ target }) => { self.crystalLastElement = new WeakRef(target); }, true);
 
+  const joinCrystal = key => {
+    const tell = value => document.dispatchEvent(new CustomEvent(key, { detail: JSON.stringify(value) }));
+    chrome.runtime.onMessage.addListener(({ kind, count }) => {
+      if (kind === "count") tell({ count });
+    });
+    document.addEventListener(`${key}?`, async ({ detail }) => {
+      const { popup, url } = JSON.parse(detail);
+      if (popup) tell({ popup, ad: await send({ kind: "popup", url }) === true });
+    });
+  };
+
   const watchTokens = () => {
     const seen = new Set();
     const known = new Set();
@@ -80,6 +91,7 @@
   const stopTokens = watchTokens();
   send({ kind: "page", ...place }).then(async answer => {
     if (!answer?.on || !answer.generic) stopTokens();
+    if (answer?.crystal && !origins.length) joinCrystal(answer.crystal);
     if (!answer?.procedural?.length) return;
     if (!self.crystalProcedural) await send({ kind: "engine" });
     self.crystalProcedural?.(answer.procedural, css => send({ kind: "style", css }));

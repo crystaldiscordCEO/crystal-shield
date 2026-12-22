@@ -4,6 +4,7 @@ const SECOND_LEVEL = new Set([
 ]);
 
 export const SHARDS = 128;
+export const BROWSER_PAGES = "crystal.localhost";
 
 export function siteLabel(host) {
   const parts = host.split(".");

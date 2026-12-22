@@ -7,6 +7,7 @@ let stats = { total: 0, since: 0 };
 let ready;
 let timer;
 let badge = true;
+let crystal = "";
 
 const empty = page => ({ page, count: 0, hosts: new Map() });
 
@@ -25,7 +26,7 @@ function save() {
     const log = [...tabs].map(([id, { page, count, hosts }]) => [id, page, count, [...hosts]]);
     chrome.storage.session.set({ log }).catch(() => {});
     chrome.storage.local.set({ stats }).catch(() => {});
-    if (badge) for (const [tabId, entry] of tabs) if (entry.fresh) paint(tabId, entry);
+    for (const [tabId, entry] of tabs) if (entry.fresh) paint(tabId, entry);
   }, DELAY);
 }
 
@@ -33,7 +34,8 @@ export const shortNumber = value => (value < 1000 ? String(value) : value < 10_0
 
 function paint(tabId, entry) {
   entry.fresh = false;
-  chrome.action.setBadgeText({ tabId, text: shortNumber(entry.count) }).catch(() => {});
+  if (crystal) chrome.tabs.sendMessage(tabId, { kind: "count", count: entry.count }, { frameId: 0 }).catch(() => {});
+  else if (badge) chrome.action.setBadgeText({ tabId, text: shortNumber(entry.count) }).catch(() => {});
 }
 
 function entryFor(tabId, page) {
@@ -88,9 +90,11 @@ export async function report(tabId) {
   };
 }
 
-export async function showBadge(value) {
+export async function showBadge(value, key) {
   await restore();
   badge = value;
+  crystal = key;
+  if (crystal) return;
   for (const [tabId, entry] of tabs) {
     chrome.action.setBadgeText({ tabId, text: value && entry.count ? shortNumber(entry.count) : "" }).catch(() => {});
   }
