@@ -1,0 +1,1 @@
+[{"id":1,"action":{"type":"allow"},"condition":{"domainType":"firstParty","regexFilter":"complianz-gdpr-premium\\/cookiebanner","resourceTypes":["script"]},"priority":30}]
